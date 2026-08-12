@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wari Express — Calculateur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;600;700&family=Space+Mono:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8236/8236650.png">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <div class="brand">Wari Express</div>
+            <div class="small opacity-75">Service 7j/7</div>
+        </div>
+        <div class="header-center">
+            <img src="./images/logo.png" alt="Wari Express Logo" height="55px" onerror="this.style.display='none'">
+        </div>
+    </header>
+
+    <!-- GRILLE 3 BLOCS -->
+    <div class="main-layout-grid">
+        <!-- BLOC GAUCHE -->
+        <div class="col-panel col-left">
+            <h2>Comment ça marche?</h2>
+            <ul class="process-steps">
+                <div class="fs-6 fw-bold text-warning mb-2 mt-2 text-uppercase">Avant la transaction</div>
+                <li><span class="process-step-num">1</span> Choisissez le numero de transaction</li>
+                <li><span class="process-step-num">2</span> Mettez le montant et cliquez sur Calculer</li>
+                <li><span class="process-step-num">3</span> Envoyez les infos pour validation</li>
+
+                <div class="fs-6 fw-bold text-warning mb-2 mt-4 text-uppercase">Après la transaction</div>
+                <li><span class="process-step-num">4</span> Choisissez le numero de transaction</li>
+                <li><span class="process-step-num">5</span> Mettez le montant et cliquez sur Calculer</li>
+                <li><span class="process-step-num">6</span> Envoyez les infos pour validation</li>
+            </ul>
+        </div>
+
+        <!-- BLOC CENTRE CALCULATEUR -->
+        <div class="col-panel col-center">
+            <div class="d-flex gap-2 mb-3">
+                <button id="btnGM" class="btn btn-outline-dark btn-toggle active">Gabon → Maroc</button>
+                <button id="btnMG" class="btn btn-outline-dark btn-toggle">Maroc → Gabon</button>
+            </div>
+            <div class="flag-accent gm" id="flagAccent"><span></span><span></span><span></span></div>
+
+            <div class="transaction-numbers-wrapper">
+                <label class="form-label text-center d-block mb-2 mt-1">Choisir le numéro de transaction</label>
+                <div class="contacts-center">
+                    <div class="contact-item">
+                        <div class="contact-num">074 39 93 73</div>
+                        <div class="contact-name">Jean Félix Ngnambo</div>
+                        <button class="btn-copy"
+                            onclick="copyText('074 39 93 73 - Jean Félix Ngnambo', this)">Copier</button>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-num">077 62 37 31</div>
+                        <div class="contact-name">Remyla Antoine</div>
+                        <button class="btn-copy"
+                            onclick="copyText('077 62 37 31 - Remyla Antoine', this)">Copier</button>
+                    </div>
+                </div>
+            </div>
+
+            <label class="form-label">Vous envoyez</label>
+            <div class="input-group mb-3">
+                <input type="number" id="amount" class="form-control" placeholder="100000">
+                <span class="input-group-text" id="inputUnit">FCFA</span>
+            </div>
+            <label class="form-label">Bénéficiaire reçoit</label>
+            <div class="input-group">
+                <input type="text" id="result" class="form-control fw-bold" readonly>
+                <span class="input-group-text" id="resultUnit">Dhs</span>
+            </div>
+            <small id="info" class="text-muted mt-1 d-block"></small>
+            <!-- FLÈCHE ANIMÉE VERS VALIDATION -->
+            <div class="bounce-arrow">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="4" x2="12" y2="20"></line>
+                    <polyline points="19 13 12 20 5 13"></polyline>
+                </svg>
+            </div>
+            <div class="text-center mt-3">
+
+
+                <!-- VALIDATION (Déplacé au centre) -->
+                <hr style="border-color: rgba(0,0,0,0.1); margin-bottom: 20px;">
+                <h5 class="text-center mb-1 fw-bold" style="color: var(--violet);">Validation</h5>
+                <p class="text-center small text-muted mb-3">Envoyer sur WhatsApp</p>
+
+                <label class="form-label">Nom & Prénom</label>
+                <input type="text" id="nom" class="form-control mb-3" placeholder="Votre nom"
+                    style="border: 1px solid rgba(0,0,0,0.1);">
+
+                <label class="form-label">N° Transaction</label>
+                <input type="text" id="ref" class="form-control mb-4" placeholder="Ex: TRX123"
+                    style="border: 1px solid rgba(0,0,0,0.1);">
+
+                <!-- Le bouton déclenche l'input file -->
+                <button type="button" class="btn btn-outline-secondary mb-3"
+                    onclick="document.getElementById('screenshot').click()">
+                    <i class="bi bi-camera"></i> Prendre ou télécharger une capture d'écran
+                </button>
+
+                <!-- Input file masqué qui gère la sélection ou la capture -->
+                <input type="file" id="screenshot" name="screenshot" accept="image/*" class="d-none"
+                    onchange="previewImage(event)">
+                 </div>
+
+                 <button id="wa" class="btn btn-whatsapp w-100"
+                  style="background: #25D366; color: white; border: none; padding: 12px;">📲 Envoyer / Valider</button>
+                  </div>
+
+        <!-- BLOC DROIT A PROPOS (Déplacé à droite) -->
+        <div class="col-panel col-right">
+            <h5 class="text-center mb-4 fw-bold" style="color: var(--or-clair); font-family: 'Fraunces', serif;">À
+                propos de nos services</h5>
+
+            <div style="line-height: 1.6; font-size: 13px; margin-bottom: 30px; color: rgba(255,255,255,0.9);">
+                <p>Nous sommes spécialisés dans les transferts d'argent entre le Gabon et le Maroc. Nous offrons un
+                    service rapide, sécurisé et fiable.</p>
+                <p>Grâce à notre équipe expérimentée, nous répondons à vos besoins dans les plus brefs délais avec un
+                    suivi en temps réel.</p>
+            </div>
+
+            <h5 class="text-center mb-3 fw-bold" style="color: var(--or-clair); font-family: 'Fraunces', serif;">Nos
+                engagements</h5>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: white;">
+                <li
+                    style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; text-transform: capitalize;">
+                    <span style="color: var(--or); font-size: 18px;">✓</span> Rapidité
+                </li>
+                <li
+                    style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; text-transform: capitalize;">
+                    <span style="color: var(--or); font-size: 18px;">✓</span> Sécurité
+                </li>
+                <li
+                    style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; text-transform: capitalize;">
+                    <span style="color: var(--or); font-size: 18px;">✓</span> Fiabilité
+                </li>
+                <li
+                    style="display: flex; align-items: center; gap: 10px; font-weight: 600; text-transform: capitalize;">
+                    <span style="color: var(--or); font-size: 18px;">✓</span> Suivi en temps réel
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- BOUTON FLOTTANT -->
+    <button class="btn-float-aide" id="btnAide" title="Aide">?</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
