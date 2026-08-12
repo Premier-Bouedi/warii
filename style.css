@@ -112,7 +112,7 @@ header {
 }
 
 .col-panel {
-    padding: 30px 24px;
+    padding: 35px 29px 140px 29px;
     position: relative;
 }
 
@@ -127,6 +127,39 @@ header {
     color: white;
 }
 
+.flag-container {
+    position: absolute;
+    bottom: 20px;
+    border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+.flag-gabon {
+    left: 20px;
+    width: 140px;
+    height: 93px;
+    background: linear-gradient(to bottom, #009E60 0%, #009E60 33.33%, #FCD116 33.33%, #FCD116 66.66%, #3A75C4 66.66%, #3A75C4 100%);
+}
+
+.flag-maroc {
+    right: 20px;
+    width: 140px;
+    height: 93px;
+    background: #C1272D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    color: #006233;
+}
+
+.flag-maroc::after {
+    content: '★';
+    font-size: 70px;
+    color: #006233;
+}
+
 .col-left::before {
     content: '';
     position: absolute;
@@ -134,18 +167,6 @@ header {
     z-index: -1;
     opacity: 0.16;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23C1272D'/%3E%3Cpolygon points='1.5,0.25 1.78,1.0 2.75,1.0 2.05,1.4 2.3,2.15 1.5,1.75 0.7,2.15 0.95,1.4 0.25,1.0 1.22,1.0' fill='%23006233'/%3E%3C/svg%3E") center/180% no-repeat;
-}
-
-.col-left::after {
-    content: '🇲🇦';
-    position: absolute;
-    bottom: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 300px;
-    opacity: 0.08;
-    z-index: 0;
-    white-space: nowrap;
 }
 
 .col-center {
@@ -164,18 +185,6 @@ header {
     z-index: -1;
     opacity: 0.16;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='0.6667' fill='%23009e60'/%3E%3Crect y='0.6667' width='3' height='0.6667' fill='%23fcd116'/%3E%3Crect y='1.3333' width='3' height='0.6667' fill='%233a75c4'/%3E%3C/svg%3E") center/180% no-repeat;
-}
-
-.col-right::after {
-    content: '🇬🇦';
-    position: absolute;
-    bottom: -20px;
-    right: 50%;
-    transform: translateX(50%);
-    font-size: 300px;
-    opacity: 0.08;
-    z-index: 0;
-    white-space: nowrap;
 }
 
 /* BLOC GAUCHE */
@@ -320,7 +329,7 @@ header {
 /* BOUTON FLOTTANT AIDE */
 .btn-float-aide {
     position: fixed;
-    bottom: 20px;
+    bottom: 130px;
     right: 20px;
     width: 52px;
     height: 52px;
@@ -347,6 +356,95 @@ header {
 
     .header-right {
         justify-content: center;
+    }
+
+    .col-panel {
+        padding: 35px 29px 120px 29px;
+    }
+
+    .flag-gabon {
+        width: 110px;
+        height: 73px;
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .flag-maroc {
+        width: 110px;
+        height: 73px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .flag-maroc::after {
+        font-size: 50px;
+    }
+}
+
+@media(max-width:768px) {
+    .main-layout-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .col-panel {
+        padding: 20px 16px 100px 16px;
+    }
+
+    .flag-gabon {
+        width: 90px;
+        height: 60px;
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .flag-maroc {
+        width: 90px;
+        height: 60px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .flag-maroc::after {
+        font-size: 40px;
+    }
+
+    .col-left h2 {
+        font-size: 18px;
+    }
+
+    .process-step-num {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
+}
+
+@media(max-width:480px) {
+    .col-panel {
+        padding: 15px 12px 90px 12px;
+    }
+
+    .flag-gabon {
+        width: 70px;
+        height: 47px;
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .flag-maroc {
+        width: 70px;
+        height: 47px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .flag-maroc::after {
+        font-size: 32px;
+    }
+
+    .col-left h2 {
+        font-size: 16px;
     }
 }
 
